@@ -1,0 +1,11 @@
+--2025-10-17 16:02:36--  https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800
+Resolving images.unsplash.com (images.unsplash.com)... 2a04:4e42:31::720, 151.101.210.208
+Connecting to images.unsplash.com (images.unsplash.com)|2a04:4e42:31::720|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 123904 (121K) [image/jpeg]
+Saving to: ‘gallery8.jpg’
+
+gallery8.jpg   0%       0  --.-KB/s               gallery8.jpg 100% 121.00K  --.-KB/s    in 0.05s   
+
+2025-10-17 16:02:36 (2.62 MB/s) - ‘gallery8.jpg’ saved [123904/123904]
+
