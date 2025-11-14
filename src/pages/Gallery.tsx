@@ -69,7 +69,7 @@ const Gallery = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Gallery
           </h1>
-          <p className="text-muted-foreground max-w-3xl">
+          <p className="text-white max-w-3xl">
             Explore our collection of beautiful properties through stunning visuals and find inspiration for your dream home.
           </p>
         </div>

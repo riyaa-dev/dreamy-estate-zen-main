@@ -6,11 +6,23 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Bath, Bed, MapPin, Building2, Phone, ArrowRight } from "lucide-react";
-import property1 from "@/assets/property-1.jpg";
-import property2 from "@/assets/property-2.jpg";
-import property3 from "@/assets/property-3.jpg";
-import property4 from "@/assets/property-4.jpg";
-import property5 from "@/assets/property-5.jpg";
+import property1 from "@/assets/gallary1.png";
+import property2 from "@/assets/gallary2.png";
+import property3 from "@/assets/gallary3.png";
+import property4 from "@/assets/gallary4.png";
+import property5 from "@/assets/gallary5.png";
+import property6 from "@/assets/gallary6.png";
+import property7 from "@/assets/gallary7.png";
+import property8 from "@/assets/gallary8.png";
+import property9 from "@/assets/gallary9.png";
+import property10 from "@/assets/gallary10.png";
+import property11 from "@/assets/propertydetails1.png";
+import property12 from "@/assets/propertydetails2.png";
+import property13 from "@/assets/propertydetails3.png";
+import property14 from "@/assets/propertydetails4.png";
+import property15 from "@/assets/propertydetails5.png";
+import property16 from "@/assets/propertydetails6.png";
+import property17 from "@/assets/propertydetails7.png";
 
 // Import Swiper React components and styles
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -37,23 +49,30 @@ const CallbackRequest = ({ onClose }) => {
 
   if (isSubmitted) {
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 pt-28">
-        <div className="bg-white rounded-xl p-8 w-full max-w-md relative text-center">
+      <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4 pt-36">
+        <div className="bg-white rounded-xl p-8 w-full max-w-md relative text-center shadow-xl">
+          <button 
+            onClick={onClose}
+            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <div className="mb-6">
-            <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4">
-              <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-4">
+              <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
             <h3 className="text-xl font-semibold text-gray-900 mb-2">Thank You!</h3>
             <p className="text-gray-600">We'll call you back shortly.</p>
           </div>
-          <button
+          <Button
             onClick={onClose}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
           >
             Close
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -70,8 +89,8 @@ const CallbackRequest = ({ onClose }) => {
         </button>
         
         <div className="text-center mb-6">
-          <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 mb-4">
-            <PhoneIcon className="h-6 w-6 text-blue-600" />
+          <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-50 mb-4">
+            <PhoneIcon className="h-6 w-6 text-red-600" />
           </div>
           <h3 className="text-xl font-semibold text-gray-900 mb-1">Request a Callback</h3>
           <p className="text-gray-600 text-sm">
@@ -89,7 +108,7 @@ const CallbackRequest = ({ onClose }) => {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                className="w-full pl-12 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-12 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent focus:outline-none"
                 placeholder="Enter your mobile number"
                 required
                 pattern="[0-9]{10}"
@@ -99,12 +118,12 @@ const CallbackRequest = ({ onClose }) => {
             <p className="mt-1 text-xs text-gray-500">We'll call you in the next 30 seconds</p>
           </div>
           
-          <button
+          <Button
             type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors"
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg transition-colors"
           >
             Request Callback Now
-          </button>
+          </Button>
         </form>
       </div>
     </div>
@@ -143,50 +162,58 @@ const GetInfoForm = ({ property, onClose }) => {
 
   if (isSubmitted) {
     return (
-      <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-        <div className="bg-gray-800 rounded-xl p-8 w-full max-w-md relative text-center">
+      <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-xl p-8 w-full max-w-md relative text-center shadow-xl">
+          <button 
+            onClick={onClose}
+            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <div className="mb-6">
-            <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
-              <svg className="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 mb-4">
+              <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 className="text-xl font-semibold text-white mb-2">Thank You!</h3>
-            <p className="text-gray-300">Your request has been submitted successfully.</p>
-            <p className="text-gray-400 text-sm mt-2">We'll contact you shortly.</p>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2">Thank You!</h3>
+            <p className="text-gray-600">Your request has been submitted successfully.</p>
+            <p className="text-gray-500 text-sm mt-2">We'll contact you shortly.</p>
           </div>
-          <button
+          <Button
             onClick={onClose}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+            className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
           >
             Close
-          </button>
+          </Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-gray-800 rounded-xl p-6 w-full max-w-md relative">
+    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+      <div className="bg-white rounded-xl p-6 w-full max-w-md relative shadow-xl">
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white"
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+          aria-label="Close"
         >
           <X className="h-6 w-6" />
         </button>
         
         <div className="mb-6">
-          <h3 className="text-xl font-semibold text-white mb-1">Request More Information</h3>
-          <p className="text-gray-300 text-sm">
+          <h3 className="text-xl font-semibold text-gray-900 mb-1">Request More Information</h3>
+          <p className="text-gray-600 text-sm">
             Please fill out the form below and our team will get back to you shortly about
           </p>
-          <p className="text-blue-400 font-medium">{property?.title}</p>
+          <p className="text-red-600 font-medium">{property?.title}</p>
         </div>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
               Full Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -196,13 +223,13 @@ const GetInfoForm = ({ property, onClose }) => {
               required
               value={formData.name}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-red-500 focus:border-transparent focus:outline-none"
               placeholder="Your name"
             />
           </div>
           
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
               Email <span className="text-red-500">*</span>
             </label>
             <input
@@ -212,13 +239,13 @@ const GetInfoForm = ({ property, onClose }) => {
               required
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-red-500 focus:border-transparent focus:outline-none"
               placeholder="your.email@example.com"
             />
           </div>
           
           <div>
-            <label htmlFor="phone" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
               Phone Number <span className="text-red-500">*</span>
             </label>
             <input
@@ -228,13 +255,13 @@ const GetInfoForm = ({ property, onClose }) => {
               required
               value={formData.phone}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-red-500 focus:border-transparent focus:outline-none"
               placeholder="+91 1234567890"
             />
           </div>
           
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
               Message
             </label>
             <textarea
@@ -243,18 +270,18 @@ const GetInfoForm = ({ property, onClose }) => {
               rows={3}
               value={formData.message}
               onChange={handleChange}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-red-500 focus:border-transparent focus:outline-none"
               placeholder="Your message..."
             ></textarea>
           </div>
           
           <div className="pt-2">
-            <button
+            <Button
               type="submit"
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
+              className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
             >
               Submit Request
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -267,9 +294,10 @@ const Properties = () => {
   const [properties] = useState([
     {
       id: 1,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "2 BHK Flat for Sale in Thanisandra Main Road, Bangalore",
       project: "Goyal Orchid Salisbury",
+      location: "Thanisandra Main Road, Bangalore",
       area: "1190 sqft",
       status: "Under Construction (Poss. by Dec '28)",
       transaction: "New Property",
@@ -284,9 +312,10 @@ const Properties = () => {
     },
     {
       id: 2,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "2 BHK Flat for Sale in Mysore Road, Bangalore",
       project: "Gopalan Olympia",
+      location: "Mysore Road, Bangalore",
       area: "1020 sqft",
       status: "Ready to Move",
       transaction: "New Property",
@@ -301,9 +330,10 @@ const Properties = () => {
     },
     {
       id: 3,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "3 BHK Flat for Sale in Sarjapura Attibele Road, Bangalore",
       project: "Inspira Winds of Life",
+      location: "Sarjapura Attibele Road, Bangalore",
       area: "1560 sqft",
       status: "Newly Launched",
       transaction: "New Property",
@@ -318,9 +348,10 @@ const Properties = () => {
     },
     {
       id: 4,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "3 BHK Flat for Sale in Whitefield, Bangalore",
       project: "Prestige Lakeside Habitat",
+      location: "Whitefield, Bangalore",
       area: "1450 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -335,9 +366,10 @@ const Properties = () => {
     },
     {
       id: 5,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "4 BHK Villa for Sale in Yelahanka, Bangalore",
       project: "Godrej Woodscape Estate",
+      location: "Yelahanka, Bangalore",
       area: "3200 sqft",
       status: "Under Construction (Poss. by Mar '25)",
       transaction: "New Property",
@@ -352,9 +384,10 @@ const Properties = () => {
     },
     {
       id: 6,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "2 BHK Flat for Sale in Electronic City, Bangalore",
       project: "Sobha Dream Acres",
+      location: "Electronic City, Bangalore",
       area: "1080 sqft",
       status: "Ready to Move",
       transaction: "New Property",
@@ -369,9 +402,10 @@ const Properties = () => {
     },
     {
       id: 7,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "3 BHK Flat for Sale in Hebbal, Bangalore",
       project: "Brigade Exotica",
+      location: "Hebbal, Bangalore",
       area: "1650 sqft",
       status: "Under Construction (Poss. by Jun '25)",
       transaction: "New Property",
@@ -386,9 +420,10 @@ const Properties = () => {
     },
     {
       id: 8,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "3 BHK Flat for Sale in Bellandur, Bangalore",
       project: "Prestige Lakeside Habitat",
+      location: "Bellandur, Bangalore",
       area: "1580 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -403,9 +438,10 @@ const Properties = () => {
     },
     {
       id: 9,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "4 BHK Duplex for Sale in Sarjapur Road, Bangalore",
       project: "Godrej Palm Retreat",
+      location: "Sarjapur Road, Bangalore",
       area: "2850 sqft",
       status: "New Launch",
       transaction: "New Property",
@@ -420,9 +456,10 @@ const Properties = () => {
     },
     {
       id: 10,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "2 BHK Flat for Sale in HSR Layout, Bangalore",
       project: "Sobha City",
+      location: "HSR Layout, Bangalore",
       area: "1120 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -437,9 +474,10 @@ const Properties = () => {
     },
     {
       id: 11,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "3 BHK Flat for Sale in Whitefield, Bangalore",
       project: "Brigade Metropolis",
+      location: "Whitefield, Bangalore",
       area: "1750 sqft",
       status: "Ready to Move",
       transaction: "New Property",
@@ -454,9 +492,10 @@ const Properties = () => {
     },
     {
       id: 12,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "4 BHK Villa for Sale in Yelahanka, Bangalore",
       project: "Prestige Lakeside Habitat",
+      location: "Yelahanka, Bangalore",
       area: "3400 sqft",
       status: "Under Construction (Poss. by Dec '24)",
       transaction: "New Property",
@@ -471,9 +510,10 @@ const Properties = () => {
     },
     {
       id: 13,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "2 BHK Flat for Sale in Koramangala, Bangalore",
       project: "Sobha Royal Pavilion",
+      location: "Koramangala, Bangalore",
       area: "1250 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -488,9 +528,10 @@ const Properties = () => {
     },
     {
       id: 14,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "3 BHK Flat for Sale in Sarjapur Road, Bangalore",
       project: "Godrej Air",
+      location: "Sarjapur Road, Bangalore",
       area: "1820 sqft",
       status: "Under Construction (Poss. by Sep '25)",
       transaction: "New Property",
@@ -505,9 +546,10 @@ const Properties = () => {
     },
     {
       id: 15,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "5 BHK Villa for Sale in Devanahalli, Bangalore",
       project: "Puravankara Plush",
+      location: "Devanahalli, Bangalore",
       area: "4200 sqft",
       status: "New Launch",
       transaction: "New Property",
@@ -522,9 +564,10 @@ const Properties = () => {
     },
     {
       id: 16,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "3 BHK Flat for Sale in Indiranagar, Bangalore",
       project: "Prestige Tranquility",
+      location: "Indiranagar, Bangalore",
       area: "1950 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -539,9 +582,10 @@ const Properties = () => {
     },
     {
       id: 17,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "4 BHK Flat for Sale in Whitefield, Bangalore",
       project: "Brigade Cornerstone Utopia",
+      location: "Whitefield, Bangalore",
       area: "2350 sqft",
       status: "Ready to Move",
       transaction: "New Property",
@@ -556,9 +600,10 @@ const Properties = () => {
     },
     {
       id: 18,
-      images: [property3, property1, property2],
+      images: [property11, property12, property13, property14, property15],
       title: "3 BHK Flat for Sale in Jayanagar, Bangalore",
       project: "Sobha Royal Crest",
+      location: "Jayanagar, Bangalore",
       area: "1680 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -573,9 +618,10 @@ const Properties = () => {
     },
     {
       id: 19,
-      images: [property1, property2, property3],
+      images: [property1, property2, property3, property4, property5],
       title: "5 BHK Villa for Sale in Sarjapur, Bangalore",
       project: "Godrej Palm Meadows",
+      location: "Sarjapur, Bangalore",
       area: "4800 sqft",
       status: "Under Construction (Poss. by Mar '25)",
       transaction: "New Property",
@@ -590,9 +636,10 @@ const Properties = () => {
     },
     {
       id: 20,
-      images: [property2, property3, property1],
+      images: [property6, property7, property8, property9, property10],
       title: "2 BHK Flat for Sale in Electronic City, Bangalore",
       project: "Prestige Sunrise Park",
+      location: "Electronic City, Bangalore",
       area: "1180 sqft",
       status: "Ready to Move",
       transaction: "Resale",
@@ -614,6 +661,41 @@ const Properties = () => {
   const [selectedProperty, setSelectedProperty] = useState(null);
   const [showCallback, setShowCallback] = useState(false);
   
+  // Filter properties based on search and filter criteria
+  const filteredProperties = properties.filter(property => {
+    // Search term filter (matches title, project, or description)
+    const matchesSearch = searchTerm === '' || 
+      property.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      property.project.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      property.desc.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    // Status filter
+    const matchesStatus = selectedStatus === 'all' || 
+      (selectedStatus === 'ready' && property.status.includes('Ready to Move')) ||
+      (selectedStatus === 'under-construction' && property.status.includes('Under Construction')) ||
+      (selectedStatus === 'new-launch' && (property.status.includes('New Launch') || property.status.includes('Newly Launched')));
+    
+    // Property type filter
+    const propertyTitle = property.title.toLowerCase();
+    const matchesType = selectedType === 'all' ||
+      (selectedType === 'apartment' && (propertyTitle.includes('flat') || propertyTitle.includes('apartment'))) ||
+      (selectedType === 'villa' && propertyTitle.includes('villa')) ||
+      (selectedType === 'plot' && propertyTitle.includes('plot')) ||
+      (selectedType === 'commercial' && propertyTitle.includes('commercial'));
+    
+    // Price range filter
+    const priceInCr = parseFloat(property.price.replace(/[^0-9.]/g, '')) / 100; // Convert to crores
+    const matchesPrice = 
+      priceRange[1] === 10 ? true : // "All Prices" selected
+      (priceRange[1] === 1 && priceInCr < 0.5) || // Under 50 Lakhs
+      (priceRange[1] === 2 && priceInCr >= 0.5 && priceInCr <= 1) || // 50L - 1Cr
+      (priceRange[1] === 3 && priceInCr > 1 && priceInCr <= 1.5) || // 1Cr - 1.5Cr
+      (priceRange[1] === 5 && priceInCr > 1.5 && priceInCr <= 2.5) || // 1.5Cr - 2.5Cr
+      (priceRange[1] === 10 && priceInCr > 2.5); // Above 2.5Cr
+    
+    return matchesSearch && matchesStatus && matchesType && matchesPrice;
+  });
+  
   // Close all modals when clicking outside
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -630,26 +712,26 @@ const Properties = () => {
   }, [showCallback, selectedProperty]);
 
   return (
-    <div className="bg-gray-900 pt-20 pb-8 md:pt-24 md:pb-12 min-h-screen">
+    <div className="bg-gray-100 pt-20 pb-8 md:pt-24 md:pb-12 min-h-screen">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-2xl sm:text-3xl font-semibold mb-6 sm:mb-8 text-white">
+        <h1 className="text-2xl sm:text-3xl font-semibold mb-6 sm:mb-8 text-gray-900">
           Properties for Sale
         </h1>
 
         {/* Search and Filter Section */}
-        <div className="bg-gray-800 p-4 md:p-6 rounded-xl mb-6 md:mb-8">
+        <div className="bg-white p-4 md:p-6 rounded-xl mb-6 md:mb-8 shadow-sm">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {/* Search Input */}
             <div className="relative">
               <input
                 type="text"
                 placeholder="Search location, project..."
-                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-white text-gray-900 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
               <svg
-                className="absolute right-3 top-3 h-4 w-4 text-gray-400"
+                className="absolute right-3 top-3 h-4 w-4 text-gray-500"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -667,7 +749,7 @@ const Properties = () => {
             {/* Status Filter */}
             <div>
               <select
-                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-white text-gray-900 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
               >
@@ -681,7 +763,7 @@ const Properties = () => {
             {/* Property Type */}
             <div>
               <select
-                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-white text-gray-900 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 value={selectedType}
                 onChange={(e) => setSelectedType(e.target.value)}
               >
@@ -696,7 +778,7 @@ const Properties = () => {
             {/* Price Range */}
             <div>
               <select
-                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-gray-700 text-white border border-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="w-full px-4 py-2.5 text-sm sm:text-[15px] rounded-lg bg-white text-gray-900 border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 value={priceRange[1]}
                 onChange={(e) => setPriceRange([0, Number(e.target.value)])}
               >
@@ -711,11 +793,11 @@ const Properties = () => {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="text-xs sm:text-sm text-gray-300 whitespace-nowrap">Popular Tags:</span>
+            <span className="text-xs sm:text-sm text-gray-600 whitespace-nowrap">Popular Tags:</span>
             {['Luxury', 'Premium', 'Affordable', 'Gated', 'Waterfront', 'Golf'].map((tag) => (
               <button
                 key={tag}
-                className="px-3 py-1 text-xs sm:text-[13px] rounded-full bg-gray-700 text-gray-300 hover:bg-gray-600 transition-colors whitespace-nowrap"
+                className="px-3 py-1 text-xs sm:text-[13px] rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors whitespace-nowrap border border-gray-200"
               >
                 {tag}
               </button>
@@ -724,14 +806,15 @@ const Properties = () => {
         </div>
         
         <div className="space-y-6">
-          {properties.map((property) => (
-            <Card
-              key={property.id}
-              onClick={() => navigate(`/project-details/${property.id}`)}
-              className="flex flex-col lg:flex-row bg-gray-800 border border-gray-700 rounded-xl shadow-lg hover:shadow-xl transition-all hover:border-blue-500 cursor-pointer overflow-hidden"
-            >
+          {filteredProperties.length > 0 ? (
+            filteredProperties.map((property) => (
+              <Card
+                key={property.id}
+                onClick={() => navigate(`/project-details/${property.id}`)}
+                className="flex flex-col lg:flex-row bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-all hover:border-red-500 cursor-pointer overflow-hidden h-full"
+              >
               {/* Left: Image Slider */}
-              <div className="relative lg:w-2/5 xl:w-2/5 w-full">
+              <div className="relative lg:w-2/5 xl:w-2/5 w-full h-48 sm:h-56 md:h-60 lg:h-64 xl:h-72 flex items-center justify-center bg-gray-100 overflow-hidden">
                 <Swiper
                   modules={[Pagination, Autoplay]}
                   spaceBetween={0}
@@ -742,92 +825,129 @@ const Properties = () => {
                     delay: 3000,
                     disableOnInteraction: false,
                   }}
-                  className="h-56 sm:h-64 md:h-72 lg:h-full rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none"
+                  className="w-full h-full rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none"
                 >
                   {property.images.map((img, index) => (
-                    <SwiperSlide key={index}>
+                    <SwiperSlide key={index} className="w-full h-full">
                       <img
                         src={img}
                         alt={`${property.title} - ${index + 1}`}
                         className="w-full h-full object-cover"
+                        style={{
+                          objectFit: 'cover',
+                          width: '100%',
+                          height: '100%',
+                          aspectRatio: '16/9'
+                        }}
                       />
                     </SwiperSlide>
                   ))}
                 </Swiper>
                 <div className="absolute top-4 left-4 z-10">
-                  <Badge className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Badge className="bg-red-600 text-white hover:bg-red-700">
                     {property.label}
                   </Badge>
                 </div>
               </div>
 
               {/* Middle: Details */}
-              <div className="flex-1 p-4 sm:p-5 md:p-6">
-                <h3 className="text-lg sm:text-xl font-semibold text-white mb-1 line-clamp-1">
+              <div className="flex-1 p-4 sm:p-5 md:p-6 flex flex-col h-full min-h-[200px] lg:min-h-[288px]">
+                <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-1 line-clamp-1">
                   {property.title}
                 </h3>
-                <p className="text-sm text-gray-300 mb-3">{property.project}</p>
+                <p className="text-sm text-gray-600 mb-1">{property.project}</p>
+                {property.location && (
+                  <div className="flex items-center text-sm text-gray-500 mb-3">
+                    <MapPin className="h-3.5 w-3.5 mr-1.5 text-red-500 flex-shrink-0" />
+                    <span className="truncate">{property.location}</span>
+                  </div>
+                )}
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-4">
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Bed className="h-4 w-4 text-blue-400" />
+                  <div className="flex items-center gap-2 text-gray-700">
+                    <Bed className="h-4 w-4 text-red-500" />
                     <span>{property.area}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <MapPin className="h-4 w-4 text-blue-400" />
+                  <div className="flex items-center gap-2 text-gray-700">
+                    <MapPin className="h-4 w-4 text-red-500" />
                     <span>{property.status}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Building2 className="h-4 w-4 text-blue-400" />
+                  <div className="flex items-center gap-2 text-gray-700">
+                    <Building2 className="h-4 w-4 text-red-500" />
                     <span>{property.transaction}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Bath className="h-4 w-4 text-blue-400" />
+                  <div className="flex items-center gap-2 text-gray-700">
+                    <Bath className="h-4 w-4 text-red-500" />
                     <span>{property.furnishing}</span>
                   </div>
                 </div>
 
-                <p className="text-sm text-gray-300 mt-4 line-clamp-2">
-                  {property.desc}
-                </p>
-                <div className="text-xs text-gray-400 mt-2 line-clamp-1">
-                  Builder: {property.builder} • {property.since}
+                <div className="flex-1 flex flex-col justify-end">
+                  <p className="text-sm text-gray-600 line-clamp-2">
+                    {property.desc}
+                  </p>
+                  <div className="text-xs text-gray-500 mt-2 line-clamp-1">
+                    Builder: {property.builder} • {property.since}
+                  </div>
                 </div>
               </div>
 
               {/* Right: Price & Actions */}
-              <div className="flex flex-col justify-between lg:w-1/3 xl:w-1/4 border-t lg:border-t-0 lg:border-l border-gray-700 p-4 sm:p-5 md:p-6 lg:px-4 xl:px-6 bg-gray-800/50">
+              <div className="flex flex-col justify-between lg:w-1/3 xl:w-1/4 border-t lg:border-t-0 lg:border-l border-gray-200 p-4 sm:p-5 md:p-6 lg:px-4 xl:px-6 bg-gray-50 h-full min-h-[150px] lg:min-h-[288px]">
                 <div>
-                  <p className="text-lg sm:text-xl font-bold text-white">{property.price}</p>
-                  <p className="text-xs sm:text-sm text-gray-300">{property.pricePerSqft}</p>
+                  <p className="text-lg sm:text-xl font-bold text-red-600">{property.price}</p>
+                  <p className="text-xs sm:text-sm text-gray-600">{property.pricePerSqft}</p>
                 </div>
 
                 <div className="mt-4 flex flex-col sm:flex-row gap-2 w-full">
                   <Button 
                     variant="outline" 
-                    className="w-full sm:w-auto text-xs sm:text-sm text-white border-gray-600 hover:bg-gray-700 hover:border-gray-500 h-10 sm:h-10"
+                    className="w-full sm:w-auto text-xs sm:text-sm text-gray-700 border-gray-300 hover:bg-gray-100 hover:text-gray-700 hover:border-gray-400 h-10 sm:h-10"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShowCallback(true);
                     }}
                   >
-                    <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5" />
+                    <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 text-red-600" />
                     Callback
                   </Button>
                   <Button 
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm px-3 sm:px-4 h-10 sm:h-10"
+                    className="w-full sm:w-auto text-xs sm:text-sm bg-red-600 hover:bg-red-700 text-white h-10 sm:h-10"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedProperty(property);
                     }}
                   >
-                    Get info
                     <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 ml-1.5" />
                   </Button>
                 </div>
               </div>
             </Card>
-          ))}
+          ))) : (
+            <div className="text-center py-16 bg-white rounded-xl shadow-sm">
+              <div className="max-w-md mx-auto">
+                <svg className="mx-auto h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 className="mt-4 text-lg font-medium text-gray-900">No properties found</h3>
+                <p className="mt-2 text-gray-500">We couldn't find any properties matching your criteria.</p>
+                <div className="mt-6">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchTerm('');
+                      setSelectedStatus('all');
+                      setSelectedType('all');
+                      setPriceRange([0, 10]);
+                    }}
+                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                  >
+                    Clear all filters
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
       
@@ -847,4 +967,4 @@ const Properties = () => {
   );
 };
 
-export default Properties;
+export default Properties; 

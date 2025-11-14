@@ -89,12 +89,10 @@ const Services = () => {
       <section className="py-16 bg-gradient-hero">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Our{" "}
-            <span className="bg-gradient-primary bg-clip-text text-transparent">
-              Services
-            </span>
+            Our  Services
+           
           </h1>
-          <p className="text-muted-foreground max-w-3xl">
+          <p className="text-white max-w-3xl">
             Comprehensive real estate solutions tailored to your needs. From buying and selling to property management, we've got you covered.
           </p>
         </div>

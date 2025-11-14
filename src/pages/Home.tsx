@@ -33,10 +33,18 @@ const Toaster = Oven; // Using Oven as Toaster for now
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import heroImage from "@/assets/hero.png";
-import property1 from "@/assets/property-1.jpg";
-import property2 from "@/assets/property-2.jpg";
-import property3 from "@/assets/property-3.jpg";
+import heroImage from "@/assets/heromain.png";
+import property1 from "@/assets/gallary1.png";
+import property2 from "@/assets/gallary2.png";
+import property3 from "@/assets/gallary3.png";
+import property4 from "@/assets/gallary4.png";
+import property5 from "@/assets/gallary5.png";
+import property6 from "@/assets/gallary6.png";
+import property7 from "@/assets/gallary7.png";
+import property8 from "@/assets/gallary8.png";
+import property9 from "@/assets/gallary9.png";
+import property10 from "@/assets/gallary10.png";
+import bannerImage from "@/assets/banner.png";
 // Define types for the carousel props
 interface ArrowProps {
   className?: string;
@@ -111,7 +119,7 @@ const Home = () => {
   const properties = [
     {
       id: 1,
-      image: property1,
+      image: property10,
       title: "Luxury Villa",
       location: "Beverly Hills, CA",
       price: "$2,500,000",
@@ -120,7 +128,7 @@ const Home = () => {
     },
     {
       id: 2,
-      image: property2,
+      image: property7,
       title: "Modern Penthouse",
       location: "Manhattan, NY",
       price: "$1,800,000",
@@ -138,7 +146,7 @@ const Home = () => {
     },
     {
       id: 4,
-      image: property1,
+      image: property9,
       title: "Beachfront Villa",
       location: "Miami, FL",
       price: "$3,200,000",
@@ -147,7 +155,7 @@ const Home = () => {
     },
     {
       id: 5,
-      image: property2,
+      image: property5,
       title: "Mountain Retreat",
       location: "Aspen, CO",
       price: "$2,100,000",
@@ -156,7 +164,7 @@ const Home = () => {
     },
     {
       id: 6,
-      image: property3,
+      image: property6,
       title: "Urban Loft",
       location: "Chicago, IL",
       price: "$950,000",
@@ -165,7 +173,7 @@ const Home = () => {
     },
     {
       id: 7,
-      image: property1,
+      image: property7,
       title: "Lakeside Cottage",
       location: "Lake Tahoe, CA",
       price: "$1,250,000",
@@ -174,7 +182,7 @@ const Home = () => {
     },
     {
       id: 8,
-      image: property2,
+      image: property8,
       title: "Historic Townhouse",
       location: "Boston, MA",
       price: "$1,750,000",
@@ -183,7 +191,7 @@ const Home = () => {
     },
     {
       id: 9,
-      image: property3,
+      image: property9,
       title: "Desert Oasis",
       location: "Scottsdale, AZ",
       price: "$2,300,000",
@@ -192,7 +200,7 @@ const Home = () => {
     },
     {
       id: 10,
-      image: property1,
+      image: property10,
       title: "Waterfront Condo",
       location: "Seattle, WA",
       price: "$1,100,000",
@@ -297,94 +305,65 @@ const Home = () => {
   return (
     <div className="min-h-screen pt-20 scroll-smooth">
       {/* Hero Section */}
-      <section className="relative h-[85vh] sm:h-[75vh] flex items-center overflow-hidden pb-12 sm:pb-0">
-        {/* Background Image with Overlay */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        {/* Hero Image Background */}
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-            alt="Luxury Home" 
-            className="w-full h-full object-cover blur-sm"
+            src={bannerImage}
+            alt="Luxury Property"
+            className="w-full h-full object-cover object-center brightness-125"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/80 to-background/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/40 via-background/5 to-transparent" />
         </div>
         
-        <div className="container mx-auto px-4 relative z-10 ">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <div className="animate-fade-in text-white">
-              <div className="inline-flex items-center gap-2 mb-4 sm:mb-6 text-xs sm:text-sm text-white/80 overflow-hidden">
-                <Building2 className="w-4 h-4 animate-slide-in-left" style={{"--delay": "0.2s"} as React.CSSProperties} />
-                <span className="inline-block animate-slide-in-left" style={{"--delay": "0.3s"} as React.CSSProperties}>
-                  Real Estate Agency
-                </span>
-              </div>
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-3 xs:mb-4 sm:mb-6 leading-tight overflow-hidden">
-  <span className="block overflow-hidden">
-    <span className="inline-block animate-slide-in-left [animation-delay:0.3s] opacity-0 translate-x-[-20px] animate-fill-forwards">
-      Discover Your Dream
-    </span>
-  </span>
-  <span className="block overflow-hidden">
-    <span className="inline-block bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent animate-slide-in-left [animation-delay:0.5s] opacity-0 translate-x-[-20px] animate-fill-forwards">
-      Property with Estatin
-    </span>
-  </span>
-</h1>
-              <p className="text-sm xs:text-base sm:text-lg text-muted-foreground mb-4 sm:mb-6 md:mb-8 max-w-xl leading-relaxed overflow-hidden">
-                <span className="inline-block animate-fade-in-up" style={{"--delay": "0.7s"} as React.CSSProperties}>
-                  Your gateway to finding the perfect property. We turn dreams into addresses by helping you navigate the real estate market with ease.
-                </span>
-              </p>
-              <div className="flex flex-col xs:flex-row gap-3 sm:gap-4 animate-fade-in-up animation-delay-200">
-                <Button 
-                  asChild 
-                  size="lg" 
-                  className="relative overflow-hidden w-full xs:w-auto bg-primary hover:bg-primary/90 text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 transition-all duration-200 hover:shadow-lg"
-                >
-                  <Link to="/properties">
-                    <span className="relative">Learn More</span>
-                  </Link>
-                </Button>
-                <Button 
-                  asChild 
-                  variant="outline" 
-                  size="lg" 
-                  className="relative w-full xs:w-auto text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 border-primary/50 bg-background/80 hover:bg-background/90 hover:border-primary transition-all duration-200 hover:shadow-lg"
-                >
-                  <Link to="/properties">
-                    <span className="relative">Browse Properties</span>
-                  </Link>
-                </Button>
-              </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-8 mt-12">
-                {stats.map((stat, index) => (
-                  <div key={index}>
-                    <div className="text-3xl md:text-4xl font-bold text-foreground mb-1">{stat.value}</div>
-                    <div className="text-sm text-muted-foreground">{stat.label}</div>
-                  </div>
-                ))}
-              </div>
+        <div className="container mx-auto px-4 relative z-10 py-20">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 mb-4 sm:mb-6 text-sm sm:text-base text-red-500 font-medium overflow-hidden">
+              <Building2 className="w-5 h-5" />
+              <span>Your Trusted Real Estate Partner</span>
             </div>
-
-            <div className="hidden lg:block absolute inset-0 left-1/2 w-[80%] h-full -top-14">
-              <img
-                src={heroImage}
-                alt="Modern Building"
-                className="w-full h-full object-cover"
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  objectFit: 'cover',
-                  objectPosition: 'left center',
-                  width: '100%',
-                  height: '100%',
-                  minHeight: '100vh'
-                }}
-              />
+            
+            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl font-bold mb-4 sm:mb-6 leading-tight text-red-500">
+              <span className="block">Discover Your</span>
+              <span className="block bg-gradient-to-r from-red-500 to-red-400 bg-clip-text text-transparent">
+                Dream Property
+              </span>
+            </h1>
+            
+            <p className="text-base sm:text-lg text-red-500/90 mb-8 max-w-lg leading-relaxed">
+              Find your perfect home with our curated selection of premium properties. Experience luxury living with our expert guidance every step of the way.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                asChild 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90 text-white text-base sm:text-lg px-8 py-6 transition-all duration-200 hover:shadow-lg"
+              >
+                <Link to="/properties">
+                  Explore Properties
+                </Link>
+              </Button>
+              <Button 
+                asChild 
+                variant="outline" 
+                size="lg" 
+                className="bg-white lg:bg-transparent border-2 border-red-500 text-red-500 hover:bg-red-500 hover:border-red-500 hover:text-white text-base sm:text-lg px-6 sm:px-8 py-4 sm:py-6 transition-all duration-200 shadow-lg hover:shadow-red-500/30"
+              >
+                <Link to="/contact">
+                  Contact Us
+                </Link>
+              </Button>
+            </div>
+            
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-6 mt-12 text-red-500">
+              {stats.map((stat, index) => (
+                <div key={index} className="bg-transparent p-4 rounded-lg">
+                  <div className="text-2xl md:text-3xl font-bold mb-1">{stat.value}</div>
+                  <div className="text-sm text-red-500/80">{stat.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -403,27 +382,30 @@ const Home = () => {
         { icon: Users, title: "Effortless Property Management", desc: "Stress-free management solutions for property owners." },
         { icon: Star, title: "Smart Investments, Informed Choices", desc: "Make confident decisions backed by data and expertise." },
       ].map((service, index) => (
-        <Card
-          key={index}
-          className="bg-card/60 backdrop-blur-xl border border-border/30 hover:border-primary/40 transition-all group hover:shadow-2xl hover:-translate-y-2 rounded-2xl"
-        >
-          <CardContent className="p-6 flex flex-col items-start">
+        <div className="relative group h-full">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <Card
+            key={index}
+            className="h-full bg-card/60 backdrop-blur-xl border border-border/30 group-hover:border-primary/40 transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2 rounded-2xl relative z-10 flex flex-col"
+          >
+            <CardContent className="p-6 flex-1 flex flex-col">
             {/* Icon with hover animation */}
-            <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-primary/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-500 group-hover:scale-110">
+            <div className="w-16 h-16 bg-gradient-to-br from-primary/10 to-primary/20 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-105">
               <service.icon className="w-7 h-7 text-primary" />
             </div>
 
             {/* Title with gradient text */}
-            <h3 className="text-xl md:text-2xl font-extrabold mb-3 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
+            <h3 className="text-xl md:text-2xl font-extrabold mb-3 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent flex-shrink-0">
               {service.title}
             </h3>
 
             {/* Description */}
-            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-base flex-grow">
               {service.desc}
             </p>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       ))}
     </div>
   </div>
@@ -459,9 +441,10 @@ const Home = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
             {properties.map((property) => (
-              <div 
+              <Link 
                 key={property.id}
-                className="group relative overflow-hidden rounded-2xl bg-card/50 backdrop-blur-sm border border-border/30 hover:border-primary/40 transition-all duration-300 hover:shadow-lg"
+                to={`/project-details/${property.id}`}
+                className="group relative overflow-hidden rounded-2xl bg-card/50 backdrop-blur-sm border border-border/30 hover:border-primary/40 transition-all duration-300 hover:shadow-lg block h-full"
               >
                 {/* Image Container */}
                 <div className="relative overflow-hidden aspect-[4/3] w-full">
@@ -484,11 +467,16 @@ const Home = () => {
                   
                   {/* Hover Action Buttons */}
                   <div className="absolute inset-0 flex items-end p-6 z-20 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                    <Link to={`/properties/${property.id}`} className="w-full">
-                      <Button className="w-full bg-white/90 hover:bg-white text-black">
-                        View Details
-                      </Button>
-                    </Link>
+                    <Button 
+                      className="w-full bg-white/90 hover:bg-white text-black"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.location.href = `/project-details/${property.id}`;
+                      }}
+                    >
+                      View Details
+                    </Button>
                   </div>
                 </div>
                 
@@ -527,21 +515,24 @@ const Home = () => {
                     <div className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                       {property.price}
                     </div>
-                    <Link to={`/properties/${property.id}`}>
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
-                        className="border-primary/20 hover:border-primary/50 hover:bg-primary/5 transition-colors"
-                      >
-                        View More
-                      </Button>
-                    </Link>
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="border-primary/20 hover:border-primary/50 hover:bg-red-500 hover:text-black transition-colors"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        window.location.href = `/project-details/${property.id}`;
+                      }}
+                    >
+                      View More
+                    </Button>
                   </div>
                 </div>
                 
                 {/* Decorative Elements */}
                 <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-primary/10 pointer-events-none transition-all duration-500" />
-              </div>
+              </Link>
             ))}
           </div>
           
@@ -576,10 +567,10 @@ const Home = () => {
       </div>
 
       {/* 🏗️ Header */}
-      <div className="mx-auto px-4 max-w-7xl">
+      <div className="mx-auto px-4 py-4 max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 sm:mb-8 md:mb-10 ">
           <div className="w-full md:max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3 leading-tight ">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-3 leading-tight  ">
               What Our Clients Say
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base max-w-lg">
@@ -597,10 +588,11 @@ const Home = () => {
         </div>
 
         {/* 🧩 Continuous Slider */}
-        <div className="relative w-full px-0 sm:px-2 md:px-4 lg:px-6">
+        <div className="relative w-full px-0 sm:px-2 md:px-4 lg:px-6 py-10
+        ">
           {/* Gradient edges - hidden on mobile */}
-          <div className="hidden md:block absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="hidden md:block absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+          <div className="hidden md:block absolute left-0 top-0 h-full w-16  bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="hidden md:block absolute right-0 top-0 h-full w-16 py-5 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
           <Slider
             dots={true}
@@ -740,8 +732,8 @@ const Home = () => {
       <section className="py-16 bg-primary/10">
         <div className="container mx-auto px-4 ">
           <div className="text-center mb-12 ">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Amenities</h2>
-            <p className="text-white/80 max-w-2xl mx-auto">Experience comfort and convenience with our premium amenities</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">Amenities</h2>
+            <p className="text-black max-w-2xl mx-auto">Experience comfort and convenience with our premium amenities</p>
           </div>
           
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5 max-w-6xl mx-auto ">
@@ -779,12 +771,12 @@ const Home = () => {
               return (
                 <div 
                   key={index}
-                  className="flex flex-col items-center justify-center p-6 bg-primary/10 rounded-xl border border-primary/20 shadow-sm hover:bg-white hover:border-white hover:shadow-lg transition-all duration-300 hover:scale-[1.02] group"
+                  className="flex flex-col items-center justify-center p-6 bg-primary/90 rounded-xl border border-primary/50 shadow-md hover:bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] group"
                 >
-                  <div className="w-16 h-16 rounded-full bg-white/20 group-hover:bg-black flex items-center justify-center mb-3 text-white group-hover:text-white">
+                  <div className="w-16 h-16 rounded-full bg-white/10 group-hover:bg-primary flex items-center justify-center mb-3 text-white group-hover:text-white">
                     <IconComponent className="w-8 h-8 group-hover:text-white" />
                   </div>
-                  <span className="text-base font-medium text-white group-hover:text-black text-center">{amenity.name}</span>
+                  <span className="text-base font-medium text-white group-hover:text-gray-800 text-center">{amenity.name}</span>
                 </div>
               );
             })}
@@ -890,7 +882,7 @@ const Home = () => {
       <p className="text-muted-foreground mb-4">
         Still have questions? We’d love to help.
       </p>
-      <Link to="/properties">
+      <Link to="/contact">
         <Button size="lg" className="rounded-full">
           Contact Support
         </Button>

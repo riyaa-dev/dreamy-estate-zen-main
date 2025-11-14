@@ -9,10 +9,12 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Properties from "./pages/Properties";
 import Services from "./pages/Services";
-import PropertyDetails from "./pages/PropertyDetails";
+import ProjectDetails from "./pages/ProjectDetails";
 import ProjectDetailsPage2 from "./pages/ProjectDetailsPage2";
 import Contact from "./pages/Contact";
 import Gallery from "./pages/Gallery";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,11 +32,13 @@ const App = () => (
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/properties" element={<Properties />} />
-              <Route path="/properties/:id" element={<PropertyDetails />} />
+              <Route path="/properties/:id" element={<ProjectDetails />} />
               <Route path="/project-details/:id" element={<ProjectDetailsPage2 />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/services" element={<Services />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>

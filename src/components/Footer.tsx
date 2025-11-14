@@ -84,10 +84,26 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Our Services</h3>
             <ul className="space-y-2">
-              <li className="text-muted-foreground">Property Buying</li>
-              <li className="text-muted-foreground">Property Renting</li>
-              <li className="text-muted-foreground">Legal Consultation</li>
-              <li className="text-muted-foreground">Property Management</li>
+              <li className="text-muted-foreground">
+                <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+                  Property Buying
+                </Link>
+              </li>
+              <li className="text-muted-foreground">
+                <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+                  Property Renting
+                </Link>
+              </li>
+              <li className="text-muted-foreground">
+                <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+                  Legal Consultation
+                </Link>
+              </li>
+              <li className="text-muted-foreground">
+                <Link to="/services" className="text-muted-foreground hover:text-primary transition-colors">
+                  Property Management
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -105,7 +121,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-                <span>info@estatin.com</span>
+                <span>example@gmail.com</span>
               </li>
             </ul>
           </div>

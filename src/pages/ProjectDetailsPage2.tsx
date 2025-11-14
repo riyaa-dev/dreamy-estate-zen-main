@@ -34,6 +34,10 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faXTwitter } from '@fortawesome/free-brands-svg-icons';
+import detailsHero from '@/assets/detailshero.png';
 
 const ProjectDetailsPage2 = () => {
   const [formData, setFormData] = useState({
@@ -139,7 +143,7 @@ const ProjectDetailsPage2 = () => {
           <Card className="overflow-hidden border rounded-lg shadow-sm">
             <div className="relative group">
               <img
-                src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg"
+                src={detailsHero}
                 alt="Goyal Orchid Salisbury"
                 className="w-full h-[400px] object-cover transition-transform duration-300 group-hover:scale-105"
               />
@@ -153,14 +157,16 @@ const ProjectDetailsPage2 = () => {
                     ></div>
                   ))}
                 </div>
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="bg-white/90 hover:bg-black text-gray-800 border-0 shadow-sm backdrop-blur-sm"
-                >
-                  <Maximize2 className="h-4 w-4 mr-1" />
-                  View All Photos (24)
-                </Button>
+                <Link to="/gallery">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="bg-white/90 hover:bg-black text-gray-800 border-0 shadow-sm backdrop-blur-sm"
+                  >
+                    <Maximize2 className="h-4 w-4 mr-1" />
+                    View All Photos (24)
+                  </Button>
+                </Link>
               </div>
             </div>
             <div className="p-6 space-y-5">
@@ -324,7 +330,7 @@ const ProjectDetailsPage2 = () => {
                   <User className="h-6 w-6 text-blue-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-white">Sahil Mehta</p>
+                  <p className="font-medium text-black">Sahil Mehta</p>
                   <p className="text-sm text-gray-500">Property Advisor</p>
                 </div>
                 <div className="ml-auto flex space-x-2">
@@ -413,7 +419,7 @@ const ProjectDetailsPage2 = () => {
                   {[
                     { name: 'WhatsApp', icon: <MessageSquare className="h-4 w-4" />, color: 'bg-green-500' },
                     { name: 'Facebook', icon: <Facebook className="h-4 w-4" />, color: 'bg-blue-600' },
-                    { name: 'Twitter', icon: <Twitter className="h-4 w-4" />, color: 'bg-sky-500' },
+                    { name: 'X (Twitter)', icon: <FontAwesomeIcon icon={faXTwitter} className="h-4 w-4" />, color: 'bg-black' },
                     { name: 'LinkedIn', icon: <Linkedin className="h-4 w-4" />, color: 'bg-blue-700' },
                     { name: 'Copy Link', icon: <Link2 className="h-4 w-4" />, color: 'bg-gray-600' },
                   ].map((social, index) => (
@@ -431,18 +437,7 @@ const ProjectDetailsPage2 = () => {
             </div>
           </Card>
           
-          <Card className="rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-            <div className="p-5">
-              <h3 className="text-lg font-semibold text-white mb-3">Schedule a Site Visit</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Book a free site visit to experience the property in person.
-              </p>
-              <Button className="w-full h-11 bg-green-600 hover:bg-green-700">
-                <Calendar className="h-4 w-4 mr-2" />
-                Book Site Visit
-              </Button>
-            </div>
-          </Card>
+         
         </div>
       </div>
     </div>

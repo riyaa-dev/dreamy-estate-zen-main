@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from "@/components/ui/card";
 import { Target, Heart, Shield, Lightbulb, Trophy, Users, TrendingUp, Award, ArrowRight, Star } from "lucide-react";
-import aboutHero from "@/assets/about.png";
+import BuildingImg from "@/assets/building.png";
 import team1 from "@/assets/team-1.jpg";
 import team2 from "@/assets/team-2.jpg";
 import team3 from "@/assets/team-3.jpg";
 import team4 from "@/assets/team-4.jpg";
+import client1 from "@/assets/team-1.jpg";
+import client2 from "@/assets/team-2.jpg";
+import client3 from "@/assets/team-3.jpg";
 
 // Animation variants
 const fadeIn = {
@@ -87,7 +90,7 @@ const About = () => {
       id: 1,
       name: "Alex Johnson",
       role: "Home Buyer",
-      avatar: "https://randomuser.me/api/portraits/men/1.jpg",
+      avatar: client1,
       testimonial: "The team made the entire process so smooth. Found my dream home within a week!",
       rating: 5
     },
@@ -95,7 +98,7 @@ const About = () => {
       id: 2,
       name: "Maria Garcia",
       role: "Property Investor",
-      avatar: "https://randomuser.me/api/portraits/women/1.jpg",
+      avatar: client2,
       testimonial: "Professional service with great attention to detail. Highly recommended!",
       rating: 5
     },
@@ -103,7 +106,7 @@ const About = () => {
       id: 3,
       name: "David Kim",
       role: "First-time Buyer",
-      avatar: "https://randomuser.me/api/portraits/men/2.jpg",
+      avatar: client3,
       testimonial: "Patient and knowledgeable agents who really understand the market.",
       rating: 4
     }
@@ -246,9 +249,9 @@ const About = () => {
               className="relative"
             >
               <div className="relative w-full h-[500px] rounded-2xl overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-background/80 z-10" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-background/30 z-10" />
                 <img
-                  src={aboutHero}
+                  src={BuildingImg}
                   alt="Our Journey"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -517,7 +520,7 @@ const About = () => {
             </motion.p>
             <motion.div variants={fadeIn}>
               <a
-                href="/properties/2"
+                href="/contact"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-medium rounded-full text-white bg-primary hover:bg-primary/90 transition-colors duration-300"
               >
                 Contact Us

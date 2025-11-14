@@ -10,6 +10,8 @@ const Navbar = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -20,70 +22,101 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Handle body scroll when menu or form is open
+  // Handle body scroll when form is open
   useEffect(() => {
-    const handleBodyScroll = (isOpen: boolean) => {
-      if (isOpen) {
-        // Save the current scroll position
-        const scrollY = window.scrollY;
-        // Add styles to prevent scrolling and prevent layout shift
-        document.body.style.position = 'fixed';
-        document.body.style.top = `-${scrollY}px`;
-        document.body.style.width = '100%';
-        document.body.style.overflowY = 'hidden';
-      } else {
-        // Restore scroll position when menu/form closes
+    if (isFormOpen) {
+      // Save the current scroll position
+      const scrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflowY = 'hidden';
+      
+      return () => {
+        // Restore scroll position when form closes
         const scrollY = document.body.style.top;
         document.body.style.position = '';
         document.body.style.top = '';
         document.body.style.width = '';
         document.body.style.overflowY = '';
         window.scrollTo(0, parseInt(scrollY || '0') * -1);
-      }
-    };
-
-    if (isMenuOpen || isFormOpen) {
-      handleBodyScroll(true);
-      return () => handleBodyScroll(false);
+      };
     }
-    
-    return () => {
-      // Cleanup in case component unmounts with menu/form open
-      if (isMenuOpen || isFormOpen) {
-        handleBodyScroll(false);
-      }
-    };
-  }, [isMenuOpen, isFormOpen]);
+  }, [isFormOpen]);
+  
+  // Handle body scroll when menu is open
+  useEffect(() => {
+    if (isMenuOpen) {
+      // Prevent body scroll but maintain position
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      
+      return () => {
+        document.body.style.overflow = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+      };
+    }
+  }, [isMenuOpen]);
 
   const toggleForm = () => {
     setIsFormOpen(!isFormOpen);
+    if (!isFormOpen) {
+      // Reset form state when opening
+      setSubmitSuccess(false);
+      setIsSubmitting(false);
+    }
   };
 
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     
-    // Get form data
-    const form = e.target as HTMLFormElement;
-    const formData = new FormData(form);
-    const formValues = Object.fromEntries(formData.entries());
-    
-    // Here you would typically send the data to your backend
-    console.log('Form submitted:', formValues);
-    
-    // Show success toast
-    toast({
-      title: "Visit Scheduled!",
-      description: "We've received your request and will contact you shortly to confirm the details.",
-      duration: 5000,
-    });
-    
-    // Close the form
-    toggleForm();
-    
-    // Reset the form
-    form.reset();
+    try {
+      setIsSubmitting(true);
+      
+      // Get form data
+      const form = e.target as HTMLFormElement;
+      const formData = new FormData(form);
+      const formValues = Object.fromEntries(formData.entries());
+      
+      // Here you would typically send the data to your backend
+      console.log('Form submitted:', formValues);
+      
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Show success state
+      setSubmitSuccess(true);
+      
+      // Show success toast with red theme
+      toast({
+        title: "Visit Scheduled Successfully!",
+        description: `Thank you, ${formValues.fullName}. We've received your request to visit ${formValues.propertyAddress || 'the property'} on ${new Date(formValues.visitDate as string).toLocaleDateString()}.`,
+        variant: "success",
+        duration: 5000,
+      });
+      
+      // Close the form after a delay
+      setTimeout(() => {
+        toggleForm();
+        form.reset();
+      }, 2000);
+      
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast({
+        title: "Error",
+        description: "There was an error submitting your request. Please try again.",
+        variant: "destructive",
+        duration: 5000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const navLinks = [
@@ -121,7 +154,6 @@ const Navbar = () => {
               <h3 className="text-2xl font-bold text-gray-900">Schedule a Site Visit</h3>
               <button 
                 onClick={toggleForm}
-                className="text-gray-400 hover:text-gray-500"
                 aria-label="Close form"
               >
                 <X className="w-6 h-6" />
@@ -133,6 +165,7 @@ const Navbar = () => {
                   <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
                     type="text"
+                    name="fullName"
                     placeholder="Full Name"
                     className="pl-10"
                     required
@@ -142,6 +175,7 @@ const Navbar = () => {
                   <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
                     type="tel"
+                    name="phoneNumber"
                     placeholder="Phone Number"
                     className="pl-10"
                     required
@@ -151,6 +185,7 @@ const Navbar = () => {
                   <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
                     type="email"
+                    name="email"
                     placeholder="Email Address"
                     className="pl-10"
                     required
@@ -160,6 +195,7 @@ const Navbar = () => {
                   <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
                     type="date"
+                    name="visitDate"
                     className="pl-10"
                     required
                   />
@@ -168,18 +204,48 @@ const Navbar = () => {
               <div className="relative">
                 <MapPin className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                 <Textarea
+                  name="propertyAddress"
                   placeholder="Property Address or Project Name"
                   className="pl-10 min-h-[100px]"
                   required
                 />
               </div>
-              <div className="flex justify-end space-x-3 pt-2">
+              <div className="flex justify-end space-x-3 pt-4">
                 <Button type="button" variant="outline" onClick={toggleForm}>
                   Cancel
                 </Button>
-                <Button type="submit" className="bg-gradient-primary hover:opacity-90">
-                  Schedule Visit
+                <Button 
+                  type="submit" 
+                  className={`transition-all ${submitSuccess ? 'bg-green-600 hover:bg-green-700' : 'bg-gradient-primary hover:opacity-90'}`}
+                  disabled={isSubmitting || submitSuccess}
+                >
+                  {submitSuccess ? (
+                    <div className="flex items-center">
+                      <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                      </svg>
+                      Scheduled!
+                    </div>
+                  ) : isSubmitting ? (
+                    'Scheduling...'
+                  ) : (
+                    'Schedule Visit'
+                  )}
                 </Button>
+                {submitSuccess && (
+                  <div className="mt-4">
+                    <p className="text-sm text-foreground/60">
+                      Your request has been received. We will contact you shortly.
+                    </p>
+                    <Button 
+                      type="button" 
+                      className="mt-2 bg-transparent hover:bg-transparent focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+                      onClick={toggleForm}
+                    >
+                      Close
+                    </Button>
+                  </div>
+                )}
               </div>
             </form>
           </div>
@@ -187,7 +253,7 @@ const Navbar = () => {
       </div>
 
       <nav 
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed w-full z-40 transition-all duration-300 ease-in-out ${
           isScrolled 
             ? 'bg-background/95 backdrop-blur-sm border-b border-border' 
             : 'bg-background/95 md:bg-background/80 backdrop-blur-sm xl:bg-transparent xl:backdrop-blur-none'
@@ -231,6 +297,12 @@ const Navbar = () => {
                 />
               </Link>
               ))}
+              <Link
+                to="/login"
+                className="ml-2 px-4 py-2 text-sm font-medium text-primary border border-primary rounded-md hover:bg-primary/10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Login
+              </Link>
             </div>
 
             {/* CTA Button - Desktop */}
@@ -252,15 +324,15 @@ const Navbar = () => {
             <Button 
               variant="ghost" 
               size="icon"
-              className="text-foreground hover:bg-transparent focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+              className="text-black hover:bg-transparent focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
             >
               {isMenuOpen ? (
-                <X className="w-6 h-6 transition-transform duration-300" />
+                <X className="w-6 h-6 transition-transform duration-300 text-black" />
               ) : (
-                <Menu className="w-6 h-6 transition-transform duration-300" />
+                <Menu className="w-6 h-6 transition-transform duration-300 text-black" />
               )}
             </Button>
           </div>
@@ -269,7 +341,7 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         <div 
           id="mobile-navigation"
-          className={`lg:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-sm z-30 pt-6 pb-8 px-6 transition-all duration-300 ease-in-out overflow-y-auto h-[calc(100vh-4rem)] ${
+          className={`lg:hidden fixed inset-0 top-16 bg-background/95 backdrop-blur-sm z-30 pt-6 pb-8 px-6 transition-all duration-300 ease-in-out overflow-y-auto overscroll-contain ${
             isMenuOpen 
               ? 'opacity-100 translate-y-0 pointer-events-auto' 
               : 'opacity-0 -translate-y-4 pointer-events-none'
@@ -277,7 +349,14 @@ const Navbar = () => {
           style={{ 
             WebkitOverflowScrolling: 'touch',
             scrollbarWidth: 'thin',
-            scrollbarColor: 'rgba(255, 255, 255, 0.2) transparent'
+            scrollbarColor: 'rgba(255, 255, 255, 0.2) transparent',
+            height: 'calc(100vh - 4rem)'
+          }}
+          onTouchMove={(e) => {
+            // Prevent scrolling the background when menu is open
+            if (isMenuOpen) {
+              e.stopPropagation();
+            }
           }}
           aria-hidden={!isMenuOpen}
         >

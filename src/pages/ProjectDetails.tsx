@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, BedDouble, Bath, Building2 } from "lucide-react";
-import property1 from "@/assets/property1.jpg";
-import property2 from "@/assets/property2.jpg";
-import property3 from "@/assets/property3.jpg";
+import { MapPin } from "lucide-react";
+import property1 from "@/assets/property-1.jpg";
+import property2 from "@/assets/property-2.jpg";
+import property3 from "@/assets/property-3.jpg";
 
-const Properties = () => {
+const ProjectDetails = () => {
   const [properties] = useState([
     {
       id: 1,
@@ -158,4 +158,4 @@ const Properties = () => {
   );
 };
 
-export default Properties;
+export default ProjectDetails;
